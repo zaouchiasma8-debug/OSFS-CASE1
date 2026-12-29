@@ -1,0 +1,4 @@
+Label,Area,Mean,Min,Max
+IF_NEG_01.tif (red),1482752,1.5784,0,6
+IF_POS_01.tif (red),1482752,64.045,0,255
+IF_TRT_01.tif (red),1482752,28.8132,0,115

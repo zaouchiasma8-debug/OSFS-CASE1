@@ -1,0 +1,10 @@
+ ;Label;Area;%Area;MinThr;MaxThr
+1;IHC_NEG_01 (1).tif-(Colour_2)-1.tif;16;0.0011;0;135
+2;IHC_NEG_02.tif-(Colour_2)-1.tif;0;0.0000;0;135
+3;IHC_NEG_03.tif-(Colour_2)-1.tif;0;0.0000;0;135
+4;IHC_POS_01 (1).tif-(Colour_2)-1.tif;783286;52.8265;0;135
+5;IHC_POS_03.tif-(Colour_2)-1.tif;761783;51.3763;0;135
+6;IHC_TRT_01.tif-(Colour_2)-1.tif;334349;22.5492;0;135
+7;IHC_TRT_02.tif-(Colour_2)-1.tif;377511;25.4602;0;135
+8;IHC_TRT_03.tif-(Colour_2)-1.tif;434149;29.2799;0;135
+9;pos 2 orig tiff.tif-(Colour_2)-1.tif;797406;53.7788;0;135

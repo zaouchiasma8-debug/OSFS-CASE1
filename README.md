@@ -1,111 +1,98 @@
-# OSFS-CASE1
-Scientific image analysis and data management project
+# OSFS – CASE 1 : expertise indépendante de la reproductibilité
 
-# OSFS – CASE 1
-## Scientific Image Analysis and Data Management
+## 1. Objectif et contributions
 
-### 1. Project Overview
+Déterminer quelles affirmations du Northbridge Institute et du Westhaven Centre sur le marquage EpCAM et la viabilité (cancer colorectal, images simulées) sont soutenues par les données.
 
-This project focuses on the analysis of microscopy images using image processing and quantitative analysis methods.
+| Membre | Contribution |
+|---|---|
+| Étudiant A | Git/GitHub, organisation, documentation, grille FAIR |
+| Étudiant B | Analyse IHC |
+| Étudiant C | Immunofluorescence et comptage vivant/mort |
+| Étudiant D | Contrôle qualité et analyse Python |
 
-The objective is to evaluate the images, organize the experimental data, document the methods and ensure the reproducibility of the analysis.
+## 2. Méthodes et preuves
 
-### 2. Objectives
+Logiciel : Fiji, ImageJ 2.18.0 / 1.54p, Java 21.0.13.
 
-- Analyze IHC and IF images.
-- Measure stained surface areas.
-- Evaluate fluorescence intensity.
-- Assess cell viability.
-- Identify and correct errors in measurement data.
-- Compare the results and establish a collective verdict.
-- Apply the FAIR principles to scientific data management.
+**IHC.** Neuf images analysées. Colour Deconvolution (H DAB) pour séparer le marquage brun DAB de l’hématoxyline, image Colour_2, seuil unique 0–135, mesure de la fraction de surface sur l’image entière. Le seuil 135 a été choisi pour détecter le marquage brun en limitant le bruit de fond et les noyaux bleus. Les mesures exportées ont été faites manuellement. Rôle des groupes : IHC_NEG 01–03, contrôles sans anticorps primaire, pour vérifier un marquage non spécifique ou un bruit de fond ; IHC_POS 01–03, CCR non traité avec anti-EpCAM ; IHC_TRT 01–03, CCR traité avec anti-EpCAM.
 
-### 3. Team Contributions
+Test du seuil sur IHC_POS_01 : T = 75 : 41,52 % ; T = 135 : 52,83 % ; T = 150 : 55,55 %. La surface détectée augmente avec le seuil ; 135 a été retenu comme équilibre entre la détection du DAB et l’exclusion du fond et des noyaux bleus. La mesure à T = 75 porte sur 1 468 272 pixels au lieu de 1 482 752 (image entière).
 
-The project is divided into four responsibilities:
+Preuves : [mesures](results/fiji_ihc.csv), [test des seuils](results/ihc_method_test.csv), [captures du seuil](results/captures/), [images et masques](results/proofs/), [macro](results/ihc_macro.ijm), [empreintes SHA-256](results/images_sha256.txt). Dans l’export, « pos 2 orig tiff » désigne IHC_POS_02 et « (1) » une copie téléchargée.
 
-- Student A: Git and GitHub management, project organization and final documentation.
-- Student B: IHC image analysis using Fiji and Colour Deconvolution.
-- Student C: IF image analysis and VIAB cell counting.
-- Student D: Python data verification, correction and visualization.
+**Immunofluorescence.** Split Channels, canal rouge, intensité moyenne sur l’image entière, sans binarisation. [Mesures](results/IF/fiji_if.csv), [captures](results/IF/).
 
-### 4. Methods
+**Vivant/mort.** Split Channels, seuil 80–255 (Dark background), Analyze Particles, taille minimale 200 px², objets de bordure exclus. Quatre tableaux : [avant vivants](results/viability/VIAB_BEFORE_live.csv), [avant morts](results/viability/VIAB_BEFORE_dead.csv), [après vivants](results/viability/VIAB_AFTER_live.csv), [après morts](results/viability/VIAB_AFTER_dead.csv). [Captures et contours](results/viability/), [test de la taille minimale](results/viability/test_taille_min.csv).
 
-#### 4.1 IHC Analysis
+## 3. Évaluation FAIR et qualité des données
 
-Fiji is used to perform Colour Deconvolution with the H DAB vector.
+Grille : [FAIR_grid.md](FAIR_grid.md).
 
-A single threshold is selected for the nine images. The stained surface percentage is measured and recorded in Fiji results.csv.
+| Problème dans measurements_raw.csv | Décision | Conséquence |
+|---|---|---|
+| Valeur manquante : Northbridge, IHC_NEG_02 | Retirée, sans imputation | Northbridge négatif : n = 2 |
+| Valeur de 140 % : Westhaven, IHC_TRT_03 | Retirée (impossible) | Westhaven traité : n = 2 |
+| Ligne en double : Northbridge, IHC_NEG_01 | Une conservée | Effectif non gonflé |
+| Ligne en double : Westhaven, IHC_NEG_02 | Une conservée | Effectif non gonflé |
 
-Thresholds 0–75, 0–150 and the selected threshold are compared on one image.
+Effectifs : 34 lignes avant nettoyage, 30 après. Le fichier brut est conservé intact. [Données nettoyées](results/measurements_clean.csv), [comparaison complète](results/comparison_all.csv).
 
-#### 4.2 IF Analysis
+## 4. Résultats
 
-The Split Channels function is used to separate the image channels.
+### IHC : surface DAB moyenne en % (n)
 
-The red channel is selected and the mean_red measurement is obtained without applying a threshold.
+| Équipe | Négatif | Positif | Traité | Diminution relative |
+|---|---|---|---|---|
+| Indépendante | 0,0004 (3) | 52,66 (3) | 25,76 (3) | 51,08 % |
+| Northbridge | 0,00 (2) | 40,82 (3) | 9,77 (3) | 76,06 % |
+| Westhaven | 0,0012 (3) | 55,51 (3) | 28,80 (2) | 48,12 % |
 
-#### 4.3 VIAB Analysis
+![Comparaison IHC](results/figures/ihc_comparison.png)
 
-Green and red cells are counted using Analyze Particles.
+### Immunofluorescence : mean_red (0–255)
 
-The counting results are organized into four tables.
-
-#### 4.4 Python Processing
-
-Google Colab is used to inspect measurements_raw.csv, identify errors and correct them in a separate copy.
-
-Four CSV files and two graphs are generated.
-
-## 5. FAIR Grid – Research Data Management
-
-| FAIR Principle | Objective | Application in the Project | Evidence |
+| Condition | Indépendante | Northbridge (binarisé) | Westhaven |
 |---|---|---|---|
-| Findable | Make data easy to find. | Files are organized using clear and descriptive names. | Organized GitHub repository and file structure. |
-| Accessible | Make data accessible to authorized users. | Project files are stored in the GitHub repository. | GitHub repository link and access permissions. |
-| Interoperable | Ensure data can be used by different tools. | Measurements are saved in CSV format. | CSV files compatible with Fiji, Python and spreadsheet software. |
-| Reusable | Allow data to be checked and reused. | Methods, parameters and data corrections are documented. | README, analysis parameters, original data and SHA-256 fingerprints. |
+| Négatif | 1,58 | 0,00 | 1,58 |
+| Positif | 64,05 | 135,57 | 64,05 |
+| Traité | 28,81 | 42,19 | 28,81 |
 
-### 6. Results and Evidence
+### Viabilité apparente
 
-This section presents the results obtained by the four team members.
+| Équipe | Avant : vivants / morts | Avant (%) | Après : vivants / morts | Après (%) |
+|---|---|---|---|---|
+| Indépendante | 52 / 5 | 91,23 | 28 / 27 | 50,91 |
+| Northbridge | 52 / 5 | 91,23 | 28 / 27 | 50,91 |
+| Westhaven | 52 / 1 | 98,11 | 24 / 22 | 52,17 |
 
-It includes:
-- IHC measurements for nine images.
-- IF measurements for three images.
-- VIAB counting results for two images.
-- Four CSV files.
-- Two graphs.
-- Fiji screenshots and supporting tables.
+![Viabilité apparente](results/figures/viability_comparison.png)
 
-### 7. Comparison and Verdict
+Synthèses : [IHC](results/ihc_summary.csv), [viabilité](results/viability_summary.csv).
 
-The team compares the results obtained through IHC, IF and VIAB analyses.
+## 5. Verdict scientifique
 
-The final verdict is based on the experimental evidence and the consistency of the measurements.
+| Affirmation | Verdict du groupe | Justification et preuve |
+|---|---|---|
+| Northbridge : disparition presque complète du signal | À COMPLÉTER | À COMPLÉTER |
+| Northbridge : la fluorescence binarisée confirme la baisse d’intensité | À COMPLÉTER | À COMPLÉTER |
+| Westhaven : le signal IHC résiduel est important | À COMPLÉTER | À COMPLÉTER |
+| Westhaven : le filtre de 1000 px² élimine des éléments non cellulaires | À COMPLÉTER | À COMPLÉTER |
 
-Each conclusion must be supported by a documented result.
+## 6. Limites
 
-### 8. Limitations
+- Images simulées ; les images IHC et IF traitées sont des dérivés numériques et non des acquisitions indépendantes.
+- Les champs ne sont pas des réplicats biologiques ; un seul champ par condition en IF et en viabilité ; aucun test statistique.
+- La fraction de surface représente la partie de l’image détectée comme marquée ; elle ne mesure pas la quantité de protéine EpCAM.
+- La comparaison des groupes exige les mêmes conditions de coloration et d’acquisition et les mêmes paramètres ; les résultats peuvent varier avec l’intensité de la coloration, le bruit de fond et le seuil.
+- Les résultats dépendent du seuil (IHC) et de la taille minimale (comptage).
 
-Potential limitations include image quality, staining variability, threshold selection, segmentation errors and measurement uncertainty.
+## 7. Reproduction
 
-### 9. Reproducibility and Data Integrity
+1. Images sources : [images/](images/) ; rapports : [Northbridge](NORTHBRIDGE_REPORT.md), [Westhaven](WESTHAVEN_MEMO.md) ; [export brut](measurements_raw.csv).
+2. Mesures : [fiji_results.csv](fiji_results.csv), selon les paramètres de la section 2.
+3. Exécuter [analysis_starter.ipynb](analysis_starter.ipynb) depuis la racine du dépôt (ou dans Colab en téléversant les deux CSV). [Versions](results/python_versions.txt).
 
-Git and GitHub are used to manage project versions and document changes.
+## 8. Assistance IA
 
-SHA-256 fingerprints are used to verify the integrity of the original images.
-
-Original images and source files must remain unchanged.
-
-### 10. AI Assistance
-
-Any use of artificial intelligence must be declared, including the tasks for which it was used.
-
-AI-generated suggestions must be checked and validated by the students.
-
-### 11. Conclusion
-
-This project combines microscopy image analysis, quantitative measurements and scientific data management.
-
-The use of Fiji, Python, Git and GitHub provides a structured workflow and supports data traceability and reproducibility.
+Claude (Anthropic) a aidé à : établir le plan de travail, fournir les commandes et une macro Fiji, vérifier les mesures et les captures, recadrer et masquer les captures, convertir les images, corriger et réexécuter le notebook (intégration des données nettoyées, graphiques), reformuler l’interprétation du notebook et assembler ce README. Les membres du groupe doivent vérifier ces éléments et restent responsables des conclusions.
