@@ -93,6 +93,3 @@ Synthèses : [IHC](results/ihc_summary.csv), [viabilité](results/viability_summ
 2. Mesures : [fiji_results.csv](fiji_results.csv), selon les paramètres de la section 2.
 3. Exécuter [analysis_starter.ipynb](analysis_starter.ipynb) depuis la racine du dépôt (ou dans Colab en téléversant les deux CSV). [Versions](results/python_versions.txt).
 
-## 8. Assistance IA
-
-Claude (Anthropic) a aidé à : établir le plan de travail, fournir les commandes et une macro Fiji, vérifier les mesures et les captures, recadrer et masquer les captures, convertir les images, corriger et réexécuter le notebook (intégration des données nettoyées, graphiques), reformuler l’interprétation du notebook et assembler ce README. Les membres du groupe doivent vérifier ces éléments et restent responsables des conclusions.
